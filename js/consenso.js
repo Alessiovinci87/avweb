@@ -76,7 +76,7 @@
       '<p id="consenso-testo">Con il tuo consenso uso Microsoft Clarity per capire come viene usato il sito e migliorarlo. ' +
       'I campi dei moduli non vengono registrati. Se rifiuti, il sito funziona allo stesso modo. ' +
       'Puoi cambiare idea in qualsiasi momento da “Preferenze cookie” in fondo alla pagina. ' +
-      '<a href="/cookie.html">Cookie policy</a></p>' +
+      '<a href="/cookie">Cookie policy</a></p>' +
       '<div class="consenso-azioni"><button type="button" data-scelta="no">Rifiuta</button>' +
       '<button type="button" data-scelta="si">Accetta</button></div>';
     banner.addEventListener("click", function (e) {

@@ -76,6 +76,8 @@ foreach ($h in $html) {
   foreach ($m in [regex]::Matches($testo, '(?:href|src)="(/[^"#?]*)')) {
     $p = $m.Groups[1].Value.TrimStart("/")
     if ($p -eq "" -or $p.EndsWith("/")) { $p = $p + "index.html" }
+    # Cloudflare Pages serve /privacy da privacy.html (e reindirizza /privacy.html a /privacy)
+    if (-not (Test-Path (Join-Path $dist $p)) -and (Test-Path (Join-Path $dist "$p.html"))) { $p = "$p.html" }
     if (-not (Test-Path (Join-Path $dist $p))) { Write-Host "ATTENZIONE: $nome punta a /$($m.Groups[1].Value.TrimStart('/')) che non esiste" -ForegroundColor Red; $problemi++ }
   }
 
